@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyPaid.ng — Demo Dashboard</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#16213a;--line:#263552;--muted:#9aabc7;--text:#f4f7ff;--blue:#5b8cff;--green:#37d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.layout{display:flex;min-height:100vh}.sidebar{width:240px;background:#0e1629;border-right:1px solid var(--line);padding:24px 16px;flex-shrink:0}
+.brand{font-size:22px;font-weight:800;letter-spacing:.3px;margin:4px 10px 30px}.brand span{color:var(--blue)}
+.nav-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin:22px 12px 10px}
+.nav button{width:100%;border:0;background:transparent;color:#c8d4e9;text-align:left;padding:12px;border-radius:10px;margin:3px 0;cursor:pointer;font:inherit}
+.nav button:hover,.nav button.active{background:var(--panel2);color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}
+.sidebar-bottom{margin-top:45px;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:13px}
+.main{flex:1;min-width:0;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+h1{margin:0;font-size:26px}.sub{color:var(--muted);margin-top:4px}.pill{background:#1b2b47;color:#b9ceff;padding:7px 12px;border-radius:99px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}.card small{color:var(--muted)}.metric{font-size:28px;font-weight:750;margin-top:8px}
+.content{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.panel-head h2{font-size:17px;margin:0}.panel-body{padding:18px 20px}
+.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.service{border:1px solid var(--line);border-radius:12px;padding:14px;background:#10182b}.service-title{font-weight:650}.service p{margin:5px 0;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:9px 13px;font-weight:650;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#233451;border:1px solid var(--line)}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:550}.tag{color:var(--green);background:#14382f;padding:4px 8px;border-radius:99px;font-size:11px}
+.message{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:12px}.message:last-child{margin:0}.message .from{font-size:12px;color:var(--muted)}.message .code{font-size:20px;font-weight:750;letter-spacing:2px;color:#bcd0ff;margin:6px 0}
+.empty{color:var(--muted);text-align:center;padding:35px 10px}
+.footer-note{font-size:12px;color:var(--muted);margin-top:20px}
+.hidden{display:none}
+@media(max-width:900px){.sidebar{width:190px}.content{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.layout{display:block}.sidebar{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{margin:5px 8px 12px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.main{padding:20px 15px}.cards{grid-template-columns:1fr}.service-list{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">Easy<span>Paid.ng</span></div>
+<div class="nav-label">Menu</div>
+<nav class="nav">
+<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+<button data-page="numbers">▣ &nbsp; Demo numbers</button>
+<button data-page="messages">✉ &nbsp; Messages</button>
+<button data-page="history">◷ &nbsp; History</button>
+</nav>
+<div class="sidebar-bottom">Demo mode<br><strong style="color:#dbe7ff">No real SMS connections</strong></div>
+</aside>
+<main class="main">
+<div class="top"><div><h1 id="heading">Dashboard</h1><div class="sub">Welcome to your OTP demo workspace</div></div><div class="pill">● Demo environment</div></div>
+<section id="dashboard">
+<div class="cards">
+<div class="card"><small>Demo balance</small><div class="metric">₦10,000.00</div></div>
+<div class="card"><small>Demo numbers</small><div class="metric">3</div></div>
+<div class="card"><small>Messages received</small><div class="metric" id="msgCount">2</div></div>
+</div>
+<div class="content">
+<div class="panel"><div class="panel-head"><h2>Available demo services</h2><button class="btn" onclick="showPage('numbers')">View numbers</button></div><div class="panel-body"><div class="service-list">
+<div class="service"><div class="service-title">Example Service A</div><p>Demo number pool</p><span class="tag">Available</span></div>
+<div class="service"><div class="service-title">Example Service B</div><p>Demo number pool</p><span class="tag">Available</span></div>
+<div class="service"><div class="service-title">Example Service C</div><p>Demo number pool</p><span class="tag">Available</span></div>
+<div class="service"><div class="service-title">Example Service D</div><p>Demo number pool</p><span class="tag">Available</span></div>
+</div></div></div>
+<div class="panel"><div class="panel-head"><h2>Recent demo messages</h2></div><div class="panel-body" id="recent"><div class="message"><div class="from">Example Service A · Demo</div><div class="code">123 456</div><div>Sample verification message (fictional)</div></div><div class="message"><div class="from">Example Service B · Demo</div><div class="code">654 321</div><div>Sample verification message (fictional)</div></div></div></div>
+</div>
+</section>
+<section id="numbers" class="hidden">
+<div class="panel"><div class="panel-head"><h2>Demo number pool</h2><button class="btn" onclick="simulate()">Simulate message</button></div><div class="panel-body"><table class="table"><thead><tr><th>Service</th><th>Demo number</th><th>Status</th></tr></thead><tbody><tr><td>Example Service A</td><td>+1 555 010 1001</td><td><span class="tag">Demo</span></td></tr><tr><td>Example Service B</td><td>+1 555 010 1002</td><td><span class="tag">Demo</span></td></tr><tr><td>Example Service C</td><td>+1 555 010 1003</td><td><span class="tag">Demo</span></td></tr></tbody></table><p class="footer-note">These fictional numbers are for interface testing only and cannot receive SMS.</p></div></div>
+</section>
+<section id="messages" class="hidden"><div class="panel"><div class="panel-head"><h2>Sample inbox</h2><button class="btn" onclick="simulate()">Add simulated message</button></div><div class="panel-body" id="inbox"></div></div></section>
+<section id="history" class="hidden"><div class="panel"><div class="panel-head"><h2>Activity history</h2></div><div class="panel-body"><div class="message"><div class="from">Today · Demo setup</div>Dashboard opened</div><div class="message"><div class="from">Today · Demo setup</div>Sample inbox loaded</div></div></div></section>
+<p class="footer-note">Prototype only. No real phone numbers, OTPs, accounts, or SMS are connected.</p>
+</main>
+</div>
+<script>
+const pages=["dashboard","numbers","messages","history"];
+function showPage(page){pages.forEach(p=>document.getElementById(p).classList.toggle("hidden",p!==page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("heading").textContent=page.charAt(0).toUpperCase()+page.slice(1);if(page==="messages")renderInbox();}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+let samples=[{service:"Example Service A",code:"123 456"},{service:"Example Service B",code:"654 321"}];
+function renderInbox(){const box=document.getElementById("inbox");box.innerHTML=samples.map(m=>`<div class="message"><div class="from">${m.service} · Demo</div><div class="code">${m.code}</div><div>Sample verification message (fictional)</div></div>`).join("")}
+function simulate(){const codes=["827 104","402 918","711 305","956 220","314 687"];const services=["Example Service A","Example Service B","Example Service C"];const m={service:services[Math.floor(Math.random()*services.length)],code:codes[Math.floor(Math.random()*codes.length)]};samples.unshift(m);document.getElementById("msgCount").textContent=samples.length;document.getElementById("recent").innerHTML=samples.slice(0,2).map(x=>`<div class="message"><div class="from">${x.service} · Demo</div><div class="code">${x.code}</div><div>Sample verification message (fictional)</div></div>`).join("");renderInbox();alert("Added a fictional demo message.");}
+renderInbox();
+</script>
+</body>
+</html>
